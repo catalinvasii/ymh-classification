@@ -5,7 +5,7 @@ comparison with a trained MLP") of
 
 > **Yang–Mills–Higgs Classification: A Geometric Theory of Binary Labels on
 > Non-Contractible Spaces**
-> Catalin Vasii — `paper2_v24.tex`
+> Catalin Vasii — <https://arxiv.org/abs/2607.00999>
 
 Both scripts study a toy XOR-on-the-torus problem and contrast the framework's
 closed-form geometric construction against a small MLP trained by gradient
