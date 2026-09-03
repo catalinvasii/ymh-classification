@@ -30,6 +30,19 @@ directory.
   and never recovers the canonical cross.
   Emits `torus_perturbed.{pdf,png}`.
 
+Two further standalone scripts print supporting tables (console only, no
+figures):
+
+- **`t2_capacitance.py`** — Section 10: solves the covariant capacitance system
+  `E_min = yᵀ K⁻¹ y` on `T²` for the regularised Matern kernel of
+  `(Δ + κ²)^ν` in each of the four flat `Z₂`-bundle sectors, and checks that the
+  double-Möbius bundle is strictly lowest-energy across `(ν, κ)` and rectangle
+  geometries. Uses `numpy` only.
+- **`lambda_scaling.py`** — Remark 8.5: a 1-D constrained matter minimisation
+  along the geodesic joining the two labelled points, sweeping the instanton
+  scale `λ` to locate the minimiser `λ*` and show `λ*/d ≈ 0.12` with a shallow
+  well. Uses `numpy` and `scipy`.
+
 Common setup (identical in both files): torus `T²` with side length `L = 2π`;
 the four XOR centres `(L/4,L/4)=+1`, `(3L/4,L/4)=−1`, `(L/4,3L/4)=−1`,
 `(3L/4,3L/4)=+1`; an MLP that is always `2-8-8-1` with tanh hidden activations,
@@ -40,7 +53,9 @@ framework).
 ## Requirements
 
 - Python 3.10+
-- `numpy` and `matplotlib` only (pinned in `requirements.txt`).
+- `numpy`, `matplotlib`, and `scipy` (pinned in `requirements.txt`). The torus
+  scripts and `t2_capacitance.py` need only `numpy`/`matplotlib`; `scipy` is used
+  solely by `lambda_scaling.py`.
 
 The scripts use the headless `Agg` matplotlib backend (no window is opened) and
 reconfigure stdout to UTF-8 so the Unicode in console output (π, σ, ∪, …) prints
@@ -60,6 +75,8 @@ pip install -r requirements.txt
 ```bash
 python torus_experiment.py
 python torus_perturbation_experiment.py
+python t2_capacitance.py
+python lambda_scaling.py
 ```
 
 Each script prints its numerical results to the console and writes its figures
